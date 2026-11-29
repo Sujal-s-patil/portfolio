@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Sujal Patil — Backend Developer, Fresher 2026. Node.js, Express, MySQL, JWT authentication, and scalable REST API design.">
+    <meta name="theme-color" content="#f4f1ea">
     <title>Sujal Patil | Backend Developer</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,25 +19,29 @@
             --line: #d7d0c2;
             --muted: #5a564f;
             --shadow: 0 16px 40px rgba(15, 17, 19, 0.08);
+            --shadow-hover: 0 22px 48px rgba(15, 17, 19, 0.12);
         }
 
-        * {
-            box-sizing: border-box;
-        }
+        * { box-sizing: border-box; }
 
-        html,
-        body {
+        html, body {
             margin: 0;
             padding: 0;
             background: radial-gradient(circle at 15% 5%, #ece5d8 0%, var(--bg) 42%),
                 radial-gradient(circle at 90% 80%, #ece2cf 0%, var(--bg) 35%);
+            background-attachment: fixed;
             color: var(--ink);
             font-family: "Sora", "Segoe UI", sans-serif;
             scroll-behavior: smooth;
+            scroll-padding-top: 84px;
         }
 
-        a {
-            color: inherit;
+        a { color: inherit; }
+
+        a:focus-visible, .btn:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 3px;
+            border-radius: 8px;
         }
 
         .container {
@@ -44,6 +49,7 @@
             margin: 0 auto;
         }
 
+        /* ---------- Top bar ---------- */
         .topbar {
             position: sticky;
             top: 0;
@@ -67,9 +73,7 @@
             font-size: 1.05rem;
         }
 
-        .brand span {
-            color: var(--accent-2);
-        }
+        .brand span { color: var(--accent-2); }
 
         .nav {
             display: flex;
@@ -84,10 +88,9 @@
             transition: color 0.25s ease;
         }
 
-        .nav a:hover {
-            color: var(--ink);
-        }
+        .nav a:hover { color: var(--ink); }
 
+        /* ---------- Hero ---------- */
         .hero {
             padding: 64px 0 28px;
             display: grid;
@@ -119,16 +122,28 @@
         }
 
         .eyebrow {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-family: "JetBrains Mono", monospace;
             font-size: 0.75rem;
             letter-spacing: 0.05em;
             color: var(--accent);
-            padding: 6px 10px;
+            padding: 6px 12px;
             border: 1px solid rgba(15, 111, 92, 0.28);
             border-radius: 999px;
             background: rgba(15, 111, 92, 0.08);
             margin-bottom: 18px;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 0 rgba(15, 111, 92, 0.5);
+            animation: pulse 2s infinite;
         }
 
         h1 {
@@ -138,12 +153,17 @@
             letter-spacing: -0.02em;
         }
 
+        h1 em {
+            font-style: normal;
+            color: var(--accent);
+        }
+
         .subline {
-            margin-top: 12px;
+            margin-top: 14px;
             font-size: 1.02rem;
             color: var(--muted);
             max-width: 60ch;
-            line-height: 1.65;
+            line-height: 1.7;
         }
 
         .cta-row {
@@ -163,9 +183,7 @@
             transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
         }
 
-        .btn:hover {
-            transform: translateY(-2px);
-        }
+        .btn:hover { transform: translateY(-2px); }
 
         .btn-primary {
             background: var(--accent);
@@ -179,6 +197,9 @@
             color: var(--ink);
         }
 
+        .btn-ghost:hover { border-color: var(--accent); }
+
+        /* ---------- Metric cards ---------- */
         .hero-right {
             display: grid;
             gap: 14px;
@@ -189,25 +210,56 @@
             background: linear-gradient(150deg, #fffdf8, #f9f4e8);
             border: 1px solid var(--line);
             border-radius: 18px;
-            padding: 18px;
+            padding: 18px 20px;
             box-shadow: var(--shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .metric-label {
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            margin-bottom: 10px;
         }
 
         .metric-card h3 {
             margin: 0;
-            font-size: 2.1rem;
+            font-size: 2.2rem;
             line-height: 1;
             letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
         }
 
         .metric-card p {
-            margin: 8px 0 0;
+            margin: 10px 0 0;
             color: var(--muted);
-            font-size: 0.95rem;
+            font-size: 0.93rem;
+            line-height: 1.55;
         }
 
+        .streak-now {
+            display: inline-block;
+            margin-top: 12px;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.78rem;
+            padding: 5px 10px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: #fff;
+            color: var(--ink);
+        }
+
+        .streak-now strong { color: var(--accent); }
+
         .highlight-stack {
-            margin-top: 10px;
+            margin-top: 12px;
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
@@ -218,13 +270,22 @@
             font-size: 0.78rem;
             border-radius: 999px;
             border: 1px solid var(--line);
-            padding: 6px 10px;
+            padding: 5px 10px;
             background: #fff;
+            color: var(--ink);
         }
 
-        .section {
-            padding: 26px 0;
+        .sync-note {
+            margin: 2px 4px 0;
+            font-family: "JetBrains Mono", monospace;
+            font-size: 0.7rem;
+            color: var(--muted);
+            text-align: right;
+            min-height: 1em;
         }
+
+        /* ---------- Sections ---------- */
+        .section { padding: 26px 0; }
 
         .section-title {
             margin: 0 0 14px;
@@ -232,9 +293,7 @@
             letter-spacing: -0.02em;
         }
 
-        .section-title span {
-            color: var(--accent-2);
-        }
+        .section-title span { color: var(--accent-2); }
 
         .two-col {
             display: grid;
@@ -253,47 +312,65 @@
         .panel p {
             margin: 0;
             color: var(--muted);
-            line-height: 1.65;
+            line-height: 1.7;
         }
 
+        .panel p strong { color: var(--ink); }
+
+        /* Skills */
         .skills-grid {
             display: grid;
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 12px;
-            margin-top: 12px;
         }
 
         .skills-item {
             border: 1px solid var(--line);
             border-radius: 12px;
-            padding: 12px;
+            padding: 14px;
             background: #fff;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .skills-item:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
         }
 
         .skills-item strong {
             display: block;
-            margin-bottom: 6px;
+            margin-bottom: 8px;
             font-size: 0.92rem;
         }
 
         .skills-item span {
             color: var(--muted);
             font-size: 0.9rem;
-            line-height: 1.5;
+            line-height: 1.55;
         }
 
+        /* Projects */
         .projects {
             display: grid;
-            gap: 14px;
+            gap: 16px;
         }
 
         .project {
             background: var(--surface);
             border: 1px solid var(--line);
+            border-left: 4px solid var(--accent);
             border-radius: 18px;
-            padding: 22px;
+            padding: 24px;
             box-shadow: var(--shadow);
             animation: riseIn 0.7s ease both;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .project:nth-child(2) { border-left-color: var(--accent-2); }
+
+        .project:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
         }
 
         .project-top {
@@ -323,18 +400,21 @@
         .project p {
             margin: 10px 0;
             color: var(--muted);
-            line-height: 1.65;
+            line-height: 1.7;
         }
+
+        .project p strong { color: var(--ink); }
 
         .project ul {
             margin: 10px 0 0;
             padding-left: 20px;
             color: var(--muted);
+            line-height: 1.6;
         }
 
-        .project li {
-            margin: 6px 0;
-        }
+        .project li { margin: 6px 0; }
+
+        .project .highlight-stack { margin: 14px 0 4px; }
 
         .project a {
             color: var(--accent);
@@ -342,11 +422,9 @@
             text-decoration: none;
         }
 
-        .project a:hover {
-            text-decoration: underline;
-        }
+        .project a:hover { text-decoration: underline; }
 
-        /* Education section */
+        /* Education */
         .education-card {
             background: var(--surface);
             border: 1px solid var(--line);
@@ -382,6 +460,7 @@
             white-space: nowrap;
         }
 
+        /* Bottom */
         .bottom {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
@@ -392,8 +471,19 @@
             margin: 0;
             padding-left: 20px;
             color: var(--muted);
-            line-height: 1.65;
+            line-height: 1.7;
         }
+
+        .checklist li { margin: 4px 0; }
+        .checklist li::marker { color: var(--accent); }
+
+        .checklist a {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .checklist a:hover { text-decoration: underline; }
 
         .footer {
             margin: 34px 0 22px;
@@ -407,28 +497,30 @@
             flex-wrap: wrap;
         }
 
+        /* ---------- Animations ---------- */
         @keyframes riseIn {
-            from {
-                opacity: 0;
-                transform: translateY(18px);
-            }
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
+        @keyframes pulse {
+            0%   { box-shadow: 0 0 0 0 rgba(15, 111, 92, 0.45); }
+            70%  { box-shadow: 0 0 0 8px rgba(15, 111, 92, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(15, 111, 92, 0); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important;
+                scroll-behavior: auto !important;
             }
         }
 
+        /* ---------- Responsive ---------- */
         @media (max-width: 960px) {
-            .hero,
-            .two-col,
-            .bottom {
-                grid-template-columns: 1fr;
-            }
-
-            .hero {
-                padding-top: 42px;
-            }
+            .hero, .two-col, .bottom { grid-template-columns: 1fr; }
+            .hero { padding-top: 42px; }
         }
 
         @media (max-width: 680px) {
@@ -436,6 +528,7 @@
                 flex-direction: column;
                 justify-content: center;
                 padding: 12px 0;
+                gap: 8px;
             }
 
             .nav {
@@ -443,15 +536,9 @@
                 justify-content: center;
             }
 
-            .hero-left,
-            .panel,
-            .project {
-                padding: 18px;
-            }
-
-            .skills-grid {
-                grid-template-columns: 1fr;
-            }
+            .hero-left, .panel, .project { padding: 18px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .sync-note { text-align: left; }
         }
     </style>
 </head>
@@ -473,9 +560,9 @@
         <section class="hero" id="about">
             <article class="hero-left">
                 <div class="eyebrow">Backend Developer | Fresher 2026</div>
-                <h1>Building backend systems that are clean, secure, and easy to scale.</h1>
+                <h1>Building backend systems that are <em>clean, secure,</em> and easy to scale.</h1>
                 <p class="subline">
-                    I am Sujal Santosh Patil, a backend-focused developer from Bhiwandi (commuting distance to Mumbai). Strong fundamentals in JavaScript, Node.js/Express, REST API design with modular MVC architecture, JWT authentication with httpOnly cookies, Zod validation, bcrypt hashing, and MySQL schema design. Two production-style projects with real security implementation and DSA practice across 15+ topics. Looking for a fresher backend role where I can own real engineering outcomes from day one.
+                    I am Sujal Santosh Patil, a backend-focused developer from Bhiwandi (commuting distance to Mumbai). I work with JavaScript, Node.js/Express, modular MVC REST APIs, JWT auth with httpOnly cookies, Zod validation, bcrypt hashing, and MySQL schema design. Two security-conscious full-stack projects and DSA practice across 15+ topics. Looking for a fresher backend role where I can own real engineering outcomes from day one.
                 </p>
                 <div class="cta-row">
                     <a class="btn btn-primary" href="mailto:sujalpatil3867@gmail.com">Hire Me for Backend Role</a>
@@ -486,16 +573,20 @@
 
             <aside class="hero-right">
                 <div class="metric-card">
-                    <h3 id="lc-solved">373+</h3>
+                    <div class="metric-label">Problems solved</div>
+                    <h3 id="lc-solved">559+</h3>
                     <p>LeetCode problems solved across core data structure and algorithm patterns.</p>
                 </div>
                 <div class="metric-card">
-                    <h3 id="lc-streak">72 Days</h3>
-                    <p>Longest daily solving streak with deliberate topic-by-topic backend problem discipline.</p>
+                    <div class="metric-label">Longest streak</div>
+                    <h3>333 Days</h3>
+                    <p>Consecutive days of solving on LeetCode, built on deliberate topic-by-topic practice.</p>
+                    <span class="streak-now">Current streak: <strong id="lc-streak">&mdash;</strong></span>
                 </div>
                 <div class="metric-card">
+                    <div class="metric-label">Primary stack</div>
                     <h3>Node.js + MySQL</h3>
-                    <p>Primary stack for production-style backend development and auth-secured APIs.</p>
+                    <p>Production-style backend development and auth-secured APIs.</p>
                     <div class="highlight-stack">
                         <span class="chip">Express</span>
                         <span class="chip">JWT</span>
@@ -503,10 +594,11 @@
                         <span class="chip">Zod</span>
                     </div>
                 </div>
+                <div class="sync-note" id="lc-synced"></div>
             </aside>
         </section>
 
-        <!-- EDUCATION SECTION -->
+        <!-- EDUCATION -->
         <section class="section" id="education">
             <h2 class="section-title">Edu<span>cation</span></h2>
             <div class="education-card">
@@ -523,12 +615,12 @@
             <div class="two-col">
                 <article class="panel">
                     <p>
-                        Backend-focused developer with strong JavaScript fundamentals — closures, async/await, event loop behavior, prototype chain, and ES Modules. I build modular REST APIs with role-based access control, strict input validation using Zod, and hardened authentication flows (JWT + httpOnly cookies). Comfortable with database schema design including normalization, foreign keys, denormalization trade-offs, and cascading deletes.
+                        Backend-focused developer with solid JavaScript fundamentals — closures, async/await, event loop behavior, prototype chain, and ES Modules. I build modular REST APIs with role-based access control, strict input validation using Zod, and hardened authentication flows (JWT + httpOnly cookies). Comfortable with database schema design including normalization, foreign keys, denormalization trade-offs, and cascading deletes.
                     </p>
                 </article>
                 <article class="panel">
                     <p>
-                        I build independently before seeking feedback. Two defensible full-stack projects with real security implementation (bcrypt hashing, rate limiting, CORS, Helmet middleware). Sustained daily DSA practice across 15+ topic areas — <span id="lc-solved1">242+</span> LeetCode problems solved, currently on a <span id="lc-streak1">97-day</span> streak.
+                        I build independently, then refine. Two full-stack projects with real security implementation (bcrypt hashing, rate limiting, CORS, Helmet middleware) and sustained daily DSA practice across 15+ topic areas — <strong><span id="lc-solved1">559+</span></strong> LeetCode problems solved, with a longest streak of <strong>333 days</strong>.
                     </p>
                 </article>
             </div>
@@ -540,7 +632,7 @@
                 <div class="skills-grid">
                     <div class="skills-item">
                         <strong>Languages</strong>
-                        <span>JavaScript (Advanced), SQL</span>
+                        <span>JavaScript, SQL</span>
                     </div>
                     <div class="skills-item">
                         <strong>Backend Stack</strong>
@@ -551,7 +643,7 @@
                         <span>MySQL: connection pooling, parameterized queries, schema normalization, join tables, FK constraints, denormalized caching</span>
                     </div>
                     <div class="skills-item">
-                        <strong>Security & Validation</strong>
+                        <strong>Security &amp; Validation</strong>
                         <span>bcrypt hashing, Zod validation (.strict()), JWT auth flows, rate limiting, CORS, Helmet middleware, input sanitization</span>
                     </div>
                     <div class="skills-item">
@@ -559,8 +651,8 @@
                         <span>Arrays, Strings, Two Pointers, Hash Table, DFS, BFS, Stack, Linked List, Binary Tree, Binary Search, Sorting, Dynamic Programming, Graphs, Backtracking</span>
                     </div>
                     <div class="skills-item">
-                        <strong>Tools & Environment</strong>
-                        <span>Git, GitHub, Postman, Linux (development), API testing, debugging, ES Modules</span>
+                        <strong>Tools &amp; Environment</strong>
+                        <span>Git, GitHub, Postman, Docker (basics), Linux (development), API testing, debugging</span>
                     </div>
                 </div>
             </div>
@@ -575,18 +667,26 @@
                         <span class="project-year">2025 — present (rewrite in progress)</span>
                     </div>
                     <p>
-                        <strong>What it is:</strong> A platform that lets ordinary citizens file complaints with police — like a digital FIR system — and lets police officers manage and resolve those complaints from their own dashboard. Think of it as a bridge between the public and the police station, replacing in-person paperwork with a tracked digital workflow.
+                        <strong>What it is:</strong> A platform that lets ordinary citizens file complaints with police — like a digital FIR system — and lets police officers manage and resolve those complaints from their own dashboard. It replaces in-person paperwork with a tracked digital workflow.
                     </p>
                     <p>
-                        Dual-frontend architecture with separate citizen and police-facing portals. Citizens file complaints with photo/video evidence; police officers manage cases through a Kanban-style workflow (Pending → In Progress → Resolved → Closed). Implements role-based access control, complaint lifecycle tracking, officer assignment, and evidence uploads.
+                        Dual-frontend architecture with separate citizen and police-facing portals. Citizens file complaints with photo/video evidence; officers manage cases through a Kanban-style workflow (Pending → In Progress → Resolved → Closed), with role-based access control, complaint lifecycle tracking, officer assignment, and evidence uploads.
                     </p>
+                    <div class="highlight-stack">
+                        <span class="chip">Node.js</span>
+                        <span class="chip">Express</span>
+                        <span class="chip">MySQL</span>
+                        <span class="chip">JWT</span>
+                        <span class="chip">Zod</span>
+                        <span class="chip">Docker</span>
+                    </div>
                     <ul>
-                        <li>JWT auth flow with role-based access control (citizen vs. officer), httpOnly cookies, protected endpoints, and secure authentication boundaries.</li>
-                        <li>Normalized MySQL schema: citizens/complaints/complaint_assignments join table, complaint_comments system, complaint_evidence dual foreign keys, denormalized is_busy cache on police table.</li>
-                        <li>Strict input validation: phone (VARCHAR(10) + regex), Aadhar (VARCHAR(12)), email format validation using Zod .strict() schemas. Injection-safe parameterized queries throughout.</li>
-                        <li>Modular MVC architecture with clean separation of concerns and meaningful error handling.</li>
+                        <li>JWT auth with role-based access control (citizen vs. officer), httpOnly cookies, and protected endpoints.</li>
+                        <li>Normalized MySQL schema: citizens/complaints/complaint_assignments join table, complaint_comments, complaint_evidence with dual foreign keys, and a denormalized is_busy cache on the police table.</li>
+                        <li>Strict input validation: phone (VARCHAR(10) + regex), Aadhar (VARCHAR(12)), and email format using Zod .strict() schemas. Parameterized queries throughout.</li>
+                        <li>Modular MVC architecture with clear separation of concerns and consistent error handling.</li>
                     </ul>
-                    <p><a href="https://github.com/Sujal-s-patil/civicDesk" target="_blank" rel="noopener noreferrer">View repository</a></p>
+                    <p><a href="https://github.com/Sujal-s-patil/civicDesk" target="_blank" rel="noopener noreferrer">View repository &rarr;</a></p>
                 </article>
 
                 <article class="project">
@@ -595,18 +695,26 @@
                         <span class="project-year">2026</span>
                     </div>
                     <p>
-                        <strong>What it is:</strong> A tool for job seekers to keep their applications organized in one place instead of a scattered spreadsheet — log every application, track which stage it's at (Applied, Interview, Accepted, Rejected), and attach notes at each stage so nothing falls through the cracks during a job search.
+                        <strong>What it is:</strong> A tool for job seekers to keep applications organized in one place instead of a scattered spreadsheet — log every application, track its stage (Applied, Interview, Accepted, Rejected), and attach notes at each stage.
                     </p>
                     <p>
-                        Full-stack application tracking system. Backend API complete with 11 RESTful endpoints, role-based auth, and production-grade security. React frontend in progress. Track applications through stages: Applied → Interview → Accepted → Rejected with stage-specific notes.
+                        Backend API is complete with 11 RESTful endpoints, JWT auth, and production-grade security. React frontend is in progress.
                     </p>
+                    <div class="highlight-stack">
+                        <span class="chip">Node.js</span>
+                        <span class="chip">Express</span>
+                        <span class="chip">MySQL</span>
+                        <span class="chip">React</span>
+                        <span class="chip">JWT</span>
+                        <span class="chip">Zod</span>
+                    </div>
                     <ul>
                         <li>11 RESTful endpoints (POST/GET/PUT/DELETE/PATCH) with two-tier rate limiting: auth endpoints (10 req/15min) vs general API (100 req/15min). All Zod schemas use .strict() mode.</li>
-                        <li>JWT authentication (HS256, 24h expiry) with httpOnly cookies. Environment-aware secure/sameSite config (prod vs dev). User data isolation — every application query scoped to userId.</li>
-                        <li>bcrypt password hashing (12 salt rounds). Centralized error handling via createError factory pattern. Cascading deletes maintain referential integrity.</li>
-                        <li>Dynamic SQL query building while maintaining parameterization — zero injection risk. 100% ES Modules. Clean architecture: config/, controllers/, routes/, middleware/, schemas/, utils/, db/.</li>
+                        <li>JWT authentication (HS256, 24h expiry) with httpOnly cookies and environment-aware secure/sameSite config. Every application query is scoped to userId for data isolation.</li>
+                        <li>bcrypt password hashing (12 salt rounds), centralized error handling via a createError factory, and cascading deletes to maintain referential integrity.</li>
+                        <li>Dynamic SQL query building that stays fully parameterized. 100% ES Modules. Layered structure: config/, controllers/, routes/, middleware/, schemas/, utils/, db/.</li>
                     </ul>
-                    <p><a href="https://github.com/Sujal-s-patil/job-application-tracker" target="_blank" rel="noopener noreferrer">View repository</a></p>
+                    <p><a href="https://github.com/Sujal-s-patil/job-application-tracker" target="_blank" rel="noopener noreferrer">View repository &rarr;</a></p>
                 </article>
             </div>
         </section>
@@ -616,12 +724,12 @@
                 <article class="panel">
                     <h2 class="section-title">Why <span>Hire Me</span></h2>
                     <ul class="checklist">
-                        <li>Builds independently before seeking feedback — strong self-sufficiency signal.</li>
-                        <li>Two defensible, full-stack projects with real security implementation (JWT, bcrypt, rate limiting, input validation) — not CRUD tutorials.</li>
-                        <li>Database design maturity: normalized schemas, join tables, FK constraints, denormalized caching where appropriate.</li>
-                        <li>Sustained daily DSA practice across 15+ topic areas. <span id="lc-solved2">242+</span> LeetCode problems solved.</li>
-                        <li>Upward academic trend (6.39 → 8.05 CGPI) showing growth trajectory despite weak start.</li>
-                        <li>Available for immediate joining post June 2026.</li>
+                        <li>I build independently and ship working software, not just tutorials.</li>
+                        <li>Two full-stack projects with real security implementation: JWT, bcrypt, rate limiting, and strict input validation.</li>
+                        <li>Database design maturity: normalized schemas, join tables, FK constraints, and denormalized caching where it makes sense.</li>
+                        <li>Sustained DSA practice across 15+ topics: <span id="lc-solved2">559+</span> problems solved, 333-day longest streak.</li>
+                        <li>Upward academic trend (6.39 → 8.05 CGPI) showing steady improvement.</li>
+                        <li>Available for immediate joining.</li>
                     </ul>
                 </article>
 
@@ -631,7 +739,7 @@
                         <li>Email: <a href="mailto:sujalpatil3867@gmail.com">sujalpatil3867@gmail.com</a></li>
                         <li>GitHub: <a href="https://github.com/Sujal-s-patil" target="_blank" rel="noopener noreferrer">github.com/Sujal-s-patil</a></li>
                         <li>LeetCode: <a href="https://leetcode.com/u/sujalpatil3867" target="_blank" rel="noopener noreferrer">leetcode.com/u/sujalpatil3867</a></li>
-                        <li>LinkedIn: <a href="http://linkedin.com/in/sujal-s-patil" target="_blank" rel="noopener noreferrer">linkedin.com/in/sujal-s-patil</a></li>
+                        <li>LinkedIn: <a href="https://linkedin.com/in/sujal-s-patil" target="_blank" rel="noopener noreferrer">linkedin.com/in/sujal-s-patil</a></li>
                     </ul>
                 </article>
             </div>
@@ -644,29 +752,45 @@
     </main>
 
     <script>
-        document.getElementById("year").textContent = String(new Date().getFullYear());
+        function setText(id, text) {
+            const el = document.getElementById(id);
+            if (el) el.textContent = text;
+        }
+
+        setText("year", String(new Date().getFullYear()));
 
         async function loadLeetCodeStats() {
             try {
                 const response = await fetch(`stats.json?t=${Date.now()}`);
-                if (!response.ok) {
-                    return;
-                }
+                if (!response.ok) return;
 
                 const stats = await response.json();
                 const totalSolved = stats?.leetcode?.totalSolved;
                 const streak = stats?.leetcode?.streak;
+                const fetchedAt = stats?.leetcode?.fetchedAt;
 
                 if (Number.isFinite(totalSolved)) {
                     const solvedText = `${totalSolved}+`;
-                    document.getElementById("lc-solved").textContent = solvedText;
-                    document.getElementById("lc-solved1").textContent = solvedText;
-                    document.getElementById("lc-solved2").textContent = solvedText;
+                    setText("lc-solved", solvedText);
+                    setText("lc-solved1", solvedText);
+                    setText("lc-solved2", solvedText);
                 }
 
+                // Longest streak (333) is hardcoded in the HTML on purpose.
+                // Only the CURRENT streak is live.
                 if (Number.isFinite(streak)) {
-                    document.getElementById("lc-streak").textContent = `${streak} Days`;
-                    document.getElementById("lc-streak1").textContent = `${streak}-day`;
+                    setText("lc-streak", `${streak} ${streak === 1 ? "Day" : "Days"}`);
+                }
+
+                if (fetchedAt) {
+                    const date = new Date(fetchedAt);
+                    if (!Number.isNaN(date.getTime())) {
+                        setText(
+                            "lc-synced",
+                            "LeetCode stats synced " +
+                                date.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+                        );
+                    }
                 }
             } catch (error) {
                 console.warn("LeetCode stats could not be loaded.", error);
