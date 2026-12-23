@@ -548,11 +548,12 @@
                 <div class="eyebrow">Backend Developer | Fresher 2026</div>
                 <h1>Building backend systems that are <em>clean, secure,</em> and easy to scale.</h1>
                 <p class="subline">
-                    I am Sujal Santosh Patil, a backend-focused developer from Bhiwandi (commuting distance to Mumbai). I work with JavaScript, Node.js/Express, modular MVC REST APIs, JWT auth with httpOnly cookies, Zod validation, bcrypt hashing, and MySQL schema design. Two security-conscious full-stack projects and DSA practice across 15+ topics. Looking for a fresher backend role where I can own real engineering outcomes from day one.
+                    I am Sujal Santosh Patil, a backend-focused developer. I work with JavaScript, Node.js/Express, modular MVC REST APIs, JWT auth with httpOnly cookies, Zod validation, bcrypt hashing, and MySQL schema design. Two security-conscious full-stack projects and DSA practice across 15+ topics. Looking for a fresher backend role where I can own real engineering outcomes from day one.
                 </p>
                 <div class="cta-row">
                     <a class="btn btn-primary" href="mailto:sujalpatil3867@gmail.com">Hire Me for Backend Role</a>
                     <a class="btn btn-ghost" href="https://github.com/Sujal-s-patil" target="_blank" rel="noopener noreferrer">View GitHub</a>
+                    <a class="btn btn-ghost" href="https://linkedin.com/in/sujal-s-patil" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
                     <a class="btn btn-ghost" href="https://leetcode.com/u/sujalpatil3867" target="_blank" rel="noopener noreferrer">LeetCode Profile</a>
                 </div>
             </article>
@@ -619,6 +620,10 @@
                         <span>JavaScript, SQL</span>
                     </div>
                     <div class="skills-item">
+                        <strong>Frontend</strong>
+                        <span>React, React Router, Vite, Tailwind CSS</span>
+                    </div>
+                    <div class="skills-item">
                         <strong>Backend Stack</strong>
                         <span>Node.js, Express.js, REST API (modular MVC), JWT (httpOnly cookies), ES Modules</span>
                     </div>
@@ -632,7 +637,7 @@
                     </div>
                     <div class="skills-item">
                         <strong>DSA Topics (Practiced)</strong>
-                        <span>Arrays, Strings, Two Pointers, Hash Table, DFS, BFS, Stack, Linked List, Binary Tree, Binary Search, Sorting, Dynamic Programming, Graphs, Backtracking</span>
+                        <span>Arrays, Strings, Two Pointers, Hash Table, DFS, BFS, Stack, Linked List, Binary Tree, Binary Search, Heap, Sorting, Dynamic Programming, Graphs, Backtracking</span>
                     </div>
                     <div class="skills-item">
                         <strong>Tools &amp; Environment</strong>
@@ -648,7 +653,7 @@
                 <article class="project">
                     <div class="project-top">
                         <h3>CivicDesk — Role-Based Civic Complaint Management System</h3>
-                        <span class="project-year">2025 — present (rewrite in progress)</span>
+                        <span class="project-year">2025 — 2026</span>
                     </div>
                     <p>
                         <strong>What it is:</strong> A platform that lets ordinary citizens file complaints with police — like a digital FIR system — and lets police officers manage and resolve those complaints from their own dashboard. It replaces in-person paperwork with a tracked digital workflow.
@@ -682,18 +687,21 @@
                         <strong>What it is:</strong> A tool for job seekers to keep applications organized in one place instead of a scattered spreadsheet — log every application, track its stage (Applied, Interview, Accepted, Rejected), and attach notes at each stage.
                     </p>
                     <p>
-                        Backend API is complete with 11 RESTful endpoints, JWT auth, and production-grade security. React frontend is in progress.
+                        A complete full-stack app: a React dashboard with a drag-and-drop Kanban board on top of an Express and MySQL REST API with JWT authentication. Dockerized with Docker Compose.
                     </p>
                     <div class="highlight-stack">
                         <span class="chip">Node.js</span>
                         <span class="chip">Express</span>
                         <span class="chip">MySQL</span>
                         <span class="chip">React</span>
+                        <span class="chip">Tailwind CSS</span>
                         <span class="chip">JWT</span>
                         <span class="chip">Zod</span>
+                        <span class="chip">Docker</span>
                     </div>
                     <ul>
-                        <li>11 RESTful endpoints (POST/GET/PUT/DELETE/PATCH) with two-tier rate limiting: auth endpoints (10 req/15min) vs general API (100 req/15min). All Zod schemas use .strict() mode.</li>
+                        <li>React 19 frontend (Vite, React Router, Tailwind CSS) with protected routes and a Kanban board; drag-and-drop status changes update the UI instantly and roll back if the request fails.</li>
+                        <li>10 REST API endpoints with two-tier rate limiting: 10 failed login/register attempts per 15 minutes, and 100 requests per 15 minutes on application routes. Request bodies are validated with strict Zod schemas.</li>
                         <li>JWT authentication (HS256, 24h expiry) with httpOnly cookies and environment-aware secure/sameSite config. Every application query is scoped to userId for data isolation.</li>
                         <li>bcrypt password hashing (12 salt rounds), centralized error handling via a createError factory, and cascading deletes to maintain referential integrity.</li>
                         <li>Dynamic SQL query building that stays fully parameterized. 100% ES Modules. Layered structure: config/, controllers/, routes/, middleware/, schemas/, utils/, db/.</li>
